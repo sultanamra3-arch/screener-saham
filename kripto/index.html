@@ -1367,22 +1367,6 @@ function ichiCloud(ch,s,sa,sb,up,down){
       else fill(d0+d1>=0?up:down,[[p.x,p.a],[q.x,q.a],[q.x,q.b],[p.x,p.b]]); } });
   const view={zOrder:()=>"bottom",renderer:()=>({draw})};
   s.attachPrimitive({paneViews:()=>[view]}); }
-// ---------- Pullback Tren uji coba (AS & kripto): riwayat saja, tanpa sinyal baru ----------
-const pbtUjiOn=()=>typeof IS_CR!=="undefined"||!IS_ID;
-let PBTU=null, PBTU_P=null;
-function loadPbtUji(){ return PBTU_P||(PBTU_P=fetch("data/pbt_uji.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ PBTU=j; if(!j) PBTU_P=null; return j; })); }
-function pbtUjiDraw(ch,T,cur,box,good,bad){
-  if(!box) return; const D=PBTU; if(!D){ box.innerHTML=`<p class="note">Data uji coba Pullback Tren belum tersedia.</p>`; return; }
-  const koin=typeof IS_CR!=="undefined", unit=koin?"koin":"saham", tr=D.trades||{}, st=CYC&&CYC.stocks&&CYC.stocks[cur], L=(st&&tr[cur])||[], ts=new Set(T);
-  if(L.length){ const z=ch.addLineSeries({color:"rgba(0,0,0,0)",lineVisible:false,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null}), pts={}, mk=[];
-    L.forEach(([ed,ep,xd,xp,r])=>{ if(ts.has(ed)){ pts[ed]=ep; mk.push({time:ed,position:"belowBar",color:"#0e8a5f",shape:"arrowUp"}); } if(ts.has(xd)){ pts[xd]=xp; mk.push({time:xd,position:"aboveBar",color:r>0?good:bad,shape:"arrowDown"}); } });
-    z.setData(Object.keys(pts).sort().map(d=>({time:d,value:pts[d]}))); mk.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0); z.setMarkers(mk); }
-  const w=L.filter(x=>x[4]>0).length, pc=v=>`<b class="${v>0?"ok":"no"}">${v>0?"+":""}${nf(v,1)}%</b>`, names=Object.keys(tr).filter(k=>CYC&&CYC.stocks&&CYC.stocks[k]).sort();
-  box.innerHTML=`<div class="fibm" style="display:block;font-size:13px;margin:2px 0 8px"><b>🧪 Pullback Tren (uji coba)${st?` di ${esc(cur)}`:""}:</b> ${!st?`hanya untuk ${unit}. Pilih dari daftar di bawah.`:L.length?`${L.length} transaksi pada data grafik, ${w} untung. Panah ▲ = awal transaksi, panah ▼ = akhir (hijau untung, merah rugi).`:"belum ada transaksi."}
-    <p class="note" style="margin:4px 0">Aturan dari saham BEI, belum disetel untuk ${unit} di pasar ini. Acuan pasar: ${esc(D.index)}. ${D.n?`Semua ${unit}, ${tgl(D.from,1)} sampai ${tgl(D.to,1)}: ${D.n} transaksi, ${nf(D.win,1)}% untung, rata-rata ${D.avg>0?"+":""}${nf(D.avg,2)}% setelah asumsi biaya ${nf(D.cost,1)}% pulang-pergi.`:"Belum ada transaksi."} Riwayat saja, tanpa sinyal baru; bukan ajakan membeli atau menjual.${koin?" Kripto berisiko tinggi.":""}</p>
-    ${L.length?`<details><summary class="note" style="cursor:pointer">Rincian transaksi</summary><div class="dl" style="margin-top:6px">${L.slice().reverse().slice(0,12).map(x=>`<div><span>${tgl(x[0],1)} ${usd(x[1])} → ${tgl(x[2],1)} ${usd(x[3])}</span><span class="num">${pc(x[4])}</span></div>`).join("")}</div></details>`:""}
-    ${names.length?`<details${L.length?"":" open"} style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">📋 ${unit[0].toUpperCase()+unit.slice(1)} dengan riwayat (${names.length})</summary><p class="note" style="margin:6px 0">Ketuk kode untuk membuka grafiknya. Angka = jumlah transaksi. Urut abjad, bukan peringkat atau rekomendasi.</p><div style="display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto">${names.map(k=>`<button type="button" data-pbtgo="${esc(k)}" style="min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid ${k===cur?"var(--accent)":"var(--line)"};background:var(--surface);color:var(--fg);font:inherit;cursor:pointer">${esc(k)} <span class="note">${tr[k].length}</span></button>`).join("")}</div></details>`:""}</div>`;
-  box.querySelectorAll("[data-pbtgo]").forEach(b=>b.addEventListener("click",()=>{ store.set(WP+"cy.sel",b.dataset.pbtgo); renderResults(); })); }
 function drawChart(el, dates, vals, a, rawan, future, idr, opt){
   pxObs.forEach(o=>o.disconnect()); pxObs=[];
   if(el) el.querySelectorAll(".fib-lay").forEach(x=>x.remove());
@@ -1440,7 +1424,6 @@ function drawChart(el, dates, vals, a, rawan, future, idr, opt){
   if(opt.fibBox) opt.fibBox.innerHTML="";
   if(opt.pbtBox) opt.pbtBox.innerHTML="";
   if(on.has("pbt")&&IS_ID&&typeof PBT!=="undefined"&&PBT&&opt.dkey&&typeof pbtDraw==="function") pbtDraw(ch,T,opt.dkey,opt.pbtBox,good,bad);
-  if(on.has("pbt")&&pbtUjiOn()&&opt.dkey) loadPbtUji().then(()=>{ if(pxCharts.includes(ch)) pbtUjiDraw(ch,T,opt.dkey,opt.pbtBox,good,bad); });
   if(on.has("fib")&&opt.tz) fibDraw(ch,el,opt.tz,good,warn,opt.fibBox,isIdxU(opt));
   // panel bawah
   const P=opt.panels; const all=[ch];
@@ -1567,7 +1550,7 @@ function renderCycles(box){
     <div class="tablebox" id="cyBox" style="padding:10px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">
       <b>${esc(isIdx?sel:sel+(o?" · "+(o.company||""):""))} <span class="num">${usd(isIdx&&o==null?(rows.find(x=>x.ticker===sel)||{}).price||a.price:(o?o.price:a.price))}</span></b>
       <span class="legend"><span style="color:var(--good)">— support</span><span style="color:var(--bad)">— resistance</span><span style="color:var(--warn)">- - ZigZag ${nf(a.thr,1)}%</span><span style="color:#0f9d58">╱ garis tren</span>${isIdx?`<span style="color:var(--warn)">▼ tanggal rawan</span>`:""}</span></div>
-      <div class="indbar" id="indBar">${(()=>{ const on=indOn(); return IND.filter(x=>x[0]!=="pbt"||IS_ID||pbtUjiOn()).map(([k,n,c])=>`<button type="button" data-ind="${k}" aria-pressed="${on.has(k)}"><i style="background:${c}"></i>${n}${k==="pbt"&&pbtUjiOn()?" (uji coba)":""}</button>`).join(""); })()}<span class="il-sep"></span><button type="button" id="ilBtn" aria-pressed="false" title="Ukur perubahan harga antara dua titik">📏 Garis info</button><button type="button" id="ilClr" hidden title="Hapus semua garis yang Anda buat">🗑️</button><button type="button" id="tvBtn" title="Grafik TradingView: harga real-time Binance dalam USDT, alat gambar dan indikator lengkap">📺 TradingView</button></div>
+      <div class="indbar" id="indBar">${(()=>{ const on=indOn(); return IND.filter(x=>x[0]!=="pbt"||(IS_ID&&typeof IS_CR==="undefined")).map(([k,n,c])=>`<button type="button" data-ind="${k}" aria-pressed="${on.has(k)}"><i style="background:${c}"></i>${n}</button>`).join(""); })()}<span class="il-sep"></span><button type="button" id="ilBtn" aria-pressed="false" title="Ukur perubahan harga antara dua titik">📏 Garis info</button><button type="button" id="ilClr" hidden title="Hapus semua garis yang Anda buat">🗑️</button><button type="button" id="tvBtn" title="Grafik TradingView: harga real-time Binance dalam USDT, alat gambar dan indikator lengkap">📺 TradingView</button></div>
       <div id="tvBox"></div><div id="pbtBox"></div><div id="fibMode"></div><p class="note" id="ilHint" style="margin:0 0 6px;min-height:0"></p>
       <div id="cyChart" style="width:100%;min-height:400px"></div>
       <div id="cyPanels"></div></div>
@@ -1612,7 +1595,7 @@ function renderCycles(box){
   faTxt(); fa.addEventListener("click",()=>{ const all=fds().every(d=>d.open); fds().forEach(d=>d.open=!all); const sb=box.querySelector(".srbox"); if(sb){ sb.classList.toggle("sr-open",!all); store.set(WP+"fold.saran",all?"0":"1"); } setTimeout(faTxt,40); });
   box.addEventListener("toggle",ev=>{ if(ev.target.matches&&ev.target.matches("details[data-fold]")){ faTxt(); if(ev.target.open&&b&&ev.target.querySelector("#cyBreadth")&&window.LightweightCharts) drawBreadth($("cyBreadth"),b); } },true);
   $("cyQ").addEventListener("change",ev=>{ const v=ev.target.value.trim().toUpperCase(); if(CYC.stocks[v]){ store.set(WP+"cy.sel",v); renderResults(); } });
-  let bars=null; const draw=()=>drawChart($("cyChart"),SER.dates,vals,a,isIdx?(a.rawan||[]).filter(r=>(r.why||[]).some(w=>{ const k=testKey(w), t=k&&verdOf(sel,k); return !t||t.verdict!=="acak"; })):null,CYC.future,!isIdx&&usd(1).startsWith("Rp"),{bars,panels:$("cyPanels"),read:$("cyRead"),dkey:sel,isIdx,fibBox:$("fibMode"),pbtBox:$("pbtBox"),tz:isIdx?Object.assign(idxTz(a,sel),{tzp:pastTz(a,SER.dates,vals)}):a});
+  let bars=null; const draw=()=>drawChart($("cyChart"),SER.dates,vals,a,isIdx?(a.rawan||[]).filter(r=>(r.why||[]).some(w=>{ const k=testKey(w), t=k&&verdOf(sel,k); return !t||t.verdict!=="acak"; })):null,CYC.future,!isIdx&&usd(1).startsWith("Rp"),{bars,panels:$("cyPanels"),read:$("cyRead"),dkey:sel,isIdx,fibBox:$("fibMode"),pbtBox:isIdx?null:$("pbtBox"),tz:isIdx?Object.assign(idxTz(a,sel),{tzp:pastTz(a,SER.dates,vals)}):a});
   IL_MODE=false; $("cyChart").addEventListener("fibredraw",()=>draw());
   const tvSym="BINANCE:"+sel+"USDT";
   const tvSet=on=>{ $("cyBox").classList.toggle("tv-on",on); $("tvBtn").textContent=on?"📈 Grafik ChartFlow":"📺 TradingView"; $("tvBtn").setAttribute("aria-pressed",on);

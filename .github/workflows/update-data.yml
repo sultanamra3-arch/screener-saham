@@ -66,10 +66,6 @@ jobs:
           FORCE_CONSTITUENTS: ${{ inputs.force_constituents && '1' || '0' }}
         run: python scripts/fetch_data.py
 
-      - name: Riwayat Pullback Tren uji coba (grafik)
-        if: env.SKIP != '1'
-        run: python scripts/pbt_uji.py us || echo "Pullback Tren uji coba gagal (data lain tetap disimpan)"
-
       - name: Simpan ke repository
         if: env.SKIP != '1'
         run: |
