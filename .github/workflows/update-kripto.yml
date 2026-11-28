@@ -36,6 +36,9 @@ jobs:
       - name: Ambil harga dan hitung metode kripto
         run: python scripts/fetch_kripto.py
 
+      - name: Riwayat Pullback Tren uji coba (grafik)
+        run: python scripts/pbt_uji.py kripto || echo "Pullback Tren uji coba gagal (data lain tetap disimpan)"
+
       - name: Pesan Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
