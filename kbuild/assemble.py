@@ -94,6 +94,7 @@ star = between("const STAR_KEY", "function allowedMethods(){")
 lad = between("function ladder(t,w){", "const rrTxt")
 plan = between("function planOf(x){", "function planList(byT){")
 nav = between("const groupOf=", "function renderDrawer(box){")
+nav = "const ordTabs=list=>list; // urutan menurut hasil uji hanya ada di halaman saham\n" + nav
 expl = between("// ---------- Penjelasan Siklus ----------", "// ---------- Peta sektor ----------").replace("hari bursa", "hari")
 qs = between("// ---------- Pencarian cepat ----------", "function renderResults(){")
 qs = R(qs, 'b.setAttribute("aria-label","Cari saham")', 'b.setAttribute("aria-label","Cari koin")')
