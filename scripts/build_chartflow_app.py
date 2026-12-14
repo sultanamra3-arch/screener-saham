@@ -112,6 +112,7 @@ BODY_JS = r'''<dialog id="cfDlg"><div class="b"><b style="font-size:18px" id="cf
       var grp=acct.querySelector(".grp");
       dl.querySelectorAll("button").forEach(function(x){ if(/Alarm harga/.test(x.textContent)){ x.className="li"; x.removeAttribute("style");
         x.innerHTML="<span>🔔 Alarm harga saya</span><i>›</i>"; grp.appendChild(x); } });
+      var pr=document.createElement("div"); pr.className="row"; pr.id="cfPasRow"; grp.appendChild(pr);
       var a=$("cfOut"); out=document.createElement("div"); out.className="grp"; out.id="cfAcctOut"; out.style.marginTop="16px";
       if(a){ a.removeAttribute("style"); a.className="li bad"; a.textContent="Keluar dari akun"; out.appendChild(a); }
       return acct; }
@@ -119,7 +120,7 @@ BODY_JS = r'''<dialog id="cfDlg"><div class="b"><b style="font-size:18px" id="cf
       if(acct.parentNode!==box){ var h=box.querySelector(".sh"); if(h) h.after(acct); else box.prepend(acct); }
       if(out&&out.parentNode!==box){ var f=box.querySelector(".ft"); if(f) f.before(out); else box.appendChild(out); } }
     function hook(){ var S=window.CFSET; if(!S||S.__acct) return; S.__acct=1; var o=S.open;
-      S.open=function(){ o.apply(this,arguments); var d=$("cfSet"); mkAcct(); place(d);
+      S.open=function(){ o.apply(this,arguments); var d=$("cfSet"); mkAcct(); place(d); if(window.CF_PASN_ROW) window.CF_PASN_ROW($("cfPasRow"));
         if(d&&!d.__acctObs){ d.__acctObs=1; new MutationObserver(function(){ place(d); }).observe(d,{childList:true,subtree:false}); } }; }
     hook(); if(!window.CFSET||!window.CFSET.__acct) document.addEventListener("DOMContentLoaded",hook);
     var tb=$("theme"); if(tb){ tb.title="Pengaturan & akun"; tb.setAttribute("aria-label","Pengaturan & akun"); }
@@ -127,6 +128,30 @@ BODY_JS = r'''<dialog id="cfDlg"><div class="b"><b style="font-size:18px" id="cf
       var st=$("status"); if(st) st.parentNode.insertBefore(w,st); }
   }
   $("cfOut").addEventListener("click",function(){ try{ (window.CF_KEYS||[]).forEach(function(k){ localStorage.removeItem(k); }); localStorage.removeItem("cf.pending"); localStorage.removeItem("cf.owner"); }catch(e){} });
+  // ---- notifikasi "Waktunya pas" (api/pasnotif.php; dikirim api/pas_check.php setelah data harian masuk)
+  var PN=null, PN_P=null, PLBL=window.CF_SAFE?"Di area beli":"Waktunya pas", MKN={id:"BEI",us:"AS",kripto:"Kripto"};
+  function pnLoad(){ if(!PN_P) PN_P=fetch("/api/pasnotif.php",{credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(j){ if(j.ok) PN=j; return PN; }).catch(function(){ PN_P=null; return null; }); return PN_P; }
+  function pnSet(m,on){ var o={}; o[m]=!!on; return fetch("/api/pasnotif.php",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({set:o})})
+    .then(function(r){ return r.json(); }).then(function(j){ if(j.ok){ PN=j; PN_P=Promise.resolve(j); } return j; }).catch(function(){ return {ok:false,msg:"Offline."}; }); }
+  function hpSt(){ try{ return window.ChartFlowApp&&ChartFlowApp.notif?ChartFlowApp.notif():""; }catch(e){ return ""; } }
+  function chanTxt(){ if(!PN) return ""; var hp=hpSt(); if(hp==="on"||PN.linked||PN.app) return "";
+    return hp?' <a href="#" data-pnhp style="color:inherit;font-weight:700">Nyalakan notifikasi HP</a> supaya pesannya sampai.':" Supaya pesannya sampai, hubungkan Telegram lewat 🔔 Alarm harga (tab saham) atau pakai aplikasi Android ChartFlow."; }
+  function pnWire(el,after){ el.onclick=function(e){ var b=e.target.closest("[data-pn]"), h=e.target.closest("[data-pnhp]");
+    if(h){ e.preventDefault(); try{ ChartFlowApp.notifNyala(); }catch(x){} return; }
+    if(!b) return; e.preventDefault(); e.stopPropagation(); b.disabled=true; pnSet(b.dataset.pn,b.dataset.on==="1").then(function(j){ if(!j.ok) alert(j.msg||"Gagal menyimpan."); after(); }); }; }
+  window.CF_PASN=function(el,m){ if(!el||!U) return;
+    function paint(){ if(!PN){ el.innerHTML='<span class="note">🔔 Notifikasi belum bisa dimuat.</span>'; return; }
+      var on=PN.on&&PN.on[m];
+      el.innerHTML=on?'<span class="note" style="color:var(--good)">🔔 <b>Notifikasi '+PLBL+' menyala</b> ('+MKN[m]+'): dikabari saat ada yang baru masuk daftar.'+chanTxt()+'</span><button type="button" data-pn="'+m+'" data-on="0">Matikan</button>'
+        :'<button type="button" data-pn="'+m+'" data-on="1">🔔 Kabari saya bila ada yang baru</button><span class="note">dikirim setelah data harian masuk</span>';
+      pnWire(el,paint); }
+    if(PN) paint(); else { el.innerHTML='<span class="note">🔔 …</span>'; pnLoad().then(paint); } };
+  window.CF_PASN_ROW=function(el){ if(!el||!U) return;
+    function paint(){ var on=(PN&&PN.on)||{};
+      el.innerHTML='<span>🟢 Notifikasi '+PLBL+'</span><small>Dikirim ke HP dan/atau Telegram setelah data harian masuk, hanya untuk yang baru masuk daftar.'+(PN?chanTxt():"")+'</small><div class="pas-srt" style="margin:0">'+
+        ["id","us","kripto"].map(function(m){ return '<button type="button" data-pn="'+m+'" data-on="'+(on[m]?"0":"1")+'" aria-pressed="'+(!!on[m])+'">'+(on[m]?"✓ ":"")+MKN[m]+'</button>'; }).join("")+'</div>';
+      pnWire(el,paint); }
+    paint(); pnLoad().then(paint); };
   var timer=null, busy=false;
   function pending(){ try{ return JSON.parse(localStorage.getItem("cf.pending")||"{}"); }catch(e){ return {}; } }
   function flush(){
@@ -162,6 +187,7 @@ ALARM_CSS = """
 """
 ALARM_JS = r"""<dialog id="cfAl"><div class="b">
   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px" id="alT">🔔 Alarm harga</b><button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button></div>
+  <div id="alHp"></div>
   <div id="alTg"></div>
   <div id="alForm"><div class="g">
     <label>Kode saham<input id="alCode" autocomplete="off" style="text-transform:uppercase"></label>
@@ -185,8 +211,9 @@ ALARM_JS = r"""<dialog id="cfAl"><div class="b">
   function api(body){ return fetch("/api/alarm.php",body?{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{credentials:"same-origin"}).then(function(r){ return r.json(); }); }
   function paint(){
     if(!ST) return; var t=$("alCode").value.trim().toUpperCase();
+    paintHp(); var hpOn=HP()==="on";
     $("alTg").innerHTML=ST.linked?'<div class="tgbox" style="background:var(--good-soft);color:var(--good)">✅ Telegram terhubung. Alarm harga dan peringatan portofolio (stop, target, sinyal jual) dikirim ke Telegram Anda. <a href="#" id="alUn" style="color:inherit">Putuskan</a></div>'
-      :'<div class="tgbox" style="background:var(--warn-soft);color:var(--warn)"><b>Hubungkan Telegram dulu</b> supaya alarm bisa dikirim.<br>'+(ST.link?'<a class="primary" href="'+ST.link+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:7px 12px;border-radius:10px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:700">📲 Hubungkan Telegram</a> <a href="#" id="alRe" style="color:inherit;margin-left:6px">Sudah, cek lagi</a><br><span style="font-weight:400">Telegram terbuka → tekan <b>Mulai/Start</b>.</span>':"Bot belum siap; coba lagi nanti.")+'</div>';
+      :'<div class="tgbox" style="background:var(--'+(hpOn?'sunk);color:var(--fg)':'warn-soft);color:var(--warn)')+'">'+(hpOn?'<b>Telegram (opsional)</b>: hubungkan bila ingin pesan juga masuk ke Telegram.<br>':'<b>Hubungkan Telegram dulu</b> supaya alarm bisa dikirim'+(window.ChartFlowApp?', atau nyalakan notifikasi HP di atas.':'. Di Android, aplikasi ChartFlow juga bisa mengirim notifikasi langsung ke HP.')+'<br>')+(ST.link?'<a class="primary" href="'+ST.link+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:7px 12px;border-radius:10px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:700">📲 Hubungkan Telegram</a> <a href="#" id="alRe" style="color:inherit;margin-left:6px">Sudah, cek lagi</a><br><span style="font-weight:400">Telegram terbuka → tekan <b>Mulai/Start</b>.</span>':"Bot belum siap; coba lagi nanti.")+'</div>';
     var L=ST.alarms||[];
     $("alCnt").textContent="("+L.length+" dari "+ST.max+")";
     $("alList").innerHTML=L.length?L.map(function(a){ return '<div class="al'+(a.t===t?" me":"")+'"><span>'+esc(a.t)+' '+(a.op==="le"?"≤":"≥")+' '+fmt(a.p,a.m)+' <span class="note">'+(a.m==="us"?"AS":"BEI")+(a.note?" · "+esc(a.note):"")+'</span></span><button type="button" data-del="'+a.id+'" aria-label="Hapus">✕</button></div>'; }).join(""):'<p class="note" style="margin:4px 0">Belum ada alarm.</p>';
@@ -195,6 +222,20 @@ ALARM_JS = r"""<dialog id="cfAl"><div class="b">
     var u=$("alUn"); if(u) u.onclick=function(e){ e.preventDefault(); api({unlink:1}).then(function(j){ if(j.ok){ ST=j; paint(); } }); };
     var r=$("alRe"); if(r) r.onclick=function(e){ e.preventDefault(); load(); };
   }
+  // ---- notifikasi HP (APK ChartFlow 2.4+): jembatan ChartFlowApp.notif*
+  function HP(){ try{ return window.ChartFlowApp&&ChartFlowApp.notif?ChartFlowApp.notif():""; }catch(e){ return ""; } }
+  function paintHp(){
+    var st=HP(), el=$("alHp"); if(!st){ el.innerHTML=""; return; }
+    var a='style="color:inherit;font-weight:700"';
+    el.innerHTML=st==="on"?'<div class="tgbox" style="background:var(--good-soft);color:var(--good)">📱 <b>Notifikasi HP menyala.</b> Alarm harga dan peringatan portofolio muncul di notifikasi HP ini (dicek tiap ±15 menit). <a href="#" id="hpOff" '+a+'>Matikan</a></div>'
+      :st==="blocked"?'<div class="tgbox" style="background:var(--warn-soft);color:var(--warn)">📱 Notifikasi ChartFlow diblokir di Setelan Android. <a href="#" id="hpSet" '+a+'>Buka Setelan</a></div>'
+      :'<div class="tgbox" style="background:var(--sunk);color:var(--fg)">📱 <a href="#" id="hpOn" '+a+'>Nyalakan notifikasi HP</a> supaya alarm harga dan peringatan portofolio muncul di HP ini.</div>';
+    var x;
+    if((x=$("hpOn"))) x.onclick=function(e){ e.preventDefault(); ChartFlowApp.notifNyala(); };
+    if((x=$("hpOff"))) x.onclick=function(e){ e.preventDefault(); ChartFlowApp.notifMati(); };
+    if((x=$("hpSet"))) x.onclick=function(e){ e.preventDefault(); ChartFlowApp.notifSetelan(); };
+  }
+  window.CF_NOTIF_UBAH=function(){ if(D.open){ if(ST) paint(); else paintHp(); } };
   function load(){ return api().then(function(j){ if(j.ok){ ST=j; paint(); } else $("alMsg").textContent=j.msg||"Gagal memuat."; }).catch(function(){ $("alMsg").textContent="Offline."; }); }
   $("alList").addEventListener("click",function(e){ var b=e.target.closest("[data-del]"); if(!b) return; api({del:b.dataset.del}).then(function(j){ if(j.ok){ ST=j; paint(); } }); });
   $("alCode").addEventListener("input",paint);
@@ -205,7 +246,7 @@ ALARM_JS = r"""<dialog id="cfAl"><div class="b">
     if(cur&&t===cur.t&&cur.price){ if(op==="le"&&p>=cur.price){ m.textContent="Harga sekarang "+fmt(cur.price)+" sudah di bawah/sama dengan itu. Pilih harga lebih rendah atau ganti ke “naik ke ≥”."; return; }
       if(op==="ge"&&p<=cur.price){ m.textContent="Harga sekarang "+fmt(cur.price)+" sudah di atas/sama dengan itu."; return; } }
     m.textContent="Menyimpan…";
-    api({add:{m:M,t:t,op:op,p:p,note:$("alNote").value}}).then(function(j){ if(j.ok){ ST=j; paint(); m.textContent="✅ Alarm terpasang."+(j.linked?"":" Hubungkan Telegram supaya terkirim."); $("alNote").value=""; } else m.textContent=j.msg||"Gagal."; });
+    api({add:{m:M,t:t,op:op,p:p,note:$("alNote").value}}).then(function(j){ if(j.ok){ ST=j; paint(); m.textContent="✅ Alarm terpasang."+(j.linked||HP()==="on"?"":" Hubungkan Telegram atau nyalakan notifikasi HP supaya terkirim."); $("alNote").value=""; } else m.textContent=j.msg||"Gagal."; });
   });
   window.CF_ALARM_OPEN=function(t,p,price){
     cur=t?{t:t,price:price?+price:null}:null;
@@ -249,7 +290,7 @@ s = s[:i] + BODY_JS + APK_JS + ("" if KR else ALARM_JS) + s[i:]
 (out / "index.html").write_text(s, encoding="utf-8")
 shutil.copy(ROOT / "sw.js", out / "sw.js")
 shutil.copytree(ROOT / "icons", out / "icons")
-for f in ("stocks.json", "detail.json", "cycles.json", "series.json", "plan_track.json", "ver.json", "trend_stats.json", "trend_track.json", "trend_path.json", "longtest.json"):
+for f in ("stocks.json", "detail.json", "cycles.json", "series.json", "plan_track.json", "ver.json", "trend_stats.json", "trend_track.json", "trend_path.json", "longtest.json", "pbt.json", "pas.json"):
     if (SRC / "data" / f).exists():
         shutil.copy(SRC / "data" / f, out / "data" / f)
 if (SRC / "data" / "ohlc").is_dir():

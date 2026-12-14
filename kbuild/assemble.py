@@ -50,6 +50,7 @@ body = """</style>
       <button type="button" data-ix="TOP20" aria-pressed="false">20 terbesar</button>
       <button type="button" data-ix="NOMEME" aria-pressed="false">Tanpa meme</button>
     </div>
+    <button type="button" id="pas" aria-pressed="false">🟢 Waktunya pas</button>
     <select id="sector" aria-label="Kategori"><option value="">Semua kategori</option></select>
     <input type="search" id="q" placeholder="Cari kode atau nama koin" aria-label="Cari kode atau nama koin">
   </div>

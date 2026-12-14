@@ -29,6 +29,7 @@ let tab=(location.hash||"").slice(1);
 if(!TABS.some(t=>t.id===tab)) tab=store.get(WP+"tab")||"summary";
 if(!TABS.some(t=>t.id===tab)) tab="summary";
 let ixFilter=store.get(WP+"ix")||"ALL";
+let pasOnly=/^#pas$/.test(location.hash||""); // tampilan "Waktunya pas"
 let openTicker=null;
 
 // ---------- format ----------
