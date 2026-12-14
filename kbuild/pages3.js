@@ -73,6 +73,7 @@ $("tabs").addEventListener("click",ev=>{ const b=ev.target.closest(".tab"); if(!
 $("pas").addEventListener("click",()=>{ pasOnly=!pasOnly; openTicker=null; try{history.replaceState(null,"","#"+(pasOnly?"pas":tab))}catch(e){} renderTabs(); renderResults(); if(pasOnly) setTimeout(()=>{ const tb=document.querySelector(".topbar"), off=(tb&&getComputedStyle(tb).position==="sticky"?tb.offsetHeight:0)+8, y=$("pas").getBoundingClientRect().top+scrollY-off; window.scrollTo({top:Math.max(0,y),behavior:"smooth"}); },30); });
 $("results").addEventListener("click",ev=>{ const b=ev.target.closest("[data-pas-srt]"); if(!b) return; ev.stopPropagation(); store.set(WP+"pas.srt",b.dataset.pasSrt); renderResults(); },true);
 $("results").addEventListener("keydown",ev=>{ if(ev.key!=="Enter"&&ev.key!==" ") return; const c=ev.target.closest(".pas-c"); if(!c||ev.target.closest("button")) return; ev.preventDefault(); openTicker=c.dataset.t; renderResults(); });
+window.addEventListener("hashchange",()=>{ if(location.hash==="#pas"&&!pasOnly){ pasOnly=true; openTicker=null; renderTabs(); renderResults(); window.scrollTo({top:0}); } }); // ketuk notifikasi saat aplikasi sudah terbuka
 function toggleRow(tr){ openTicker=openTicker===tr.dataset.t?null:tr.dataset.t; renderResults(); const again=document.querySelector(`tr.row[data-t="${CSS.escape(tr.dataset.t)}"]`); if(again) again.focus({preventScroll:true}); }
 $("results").addEventListener("click",ev=>{
   const sl=ev.target.closest("[data-sell]"); if(sl){ ev.stopPropagation(); sellDialog(+sl.dataset.sell); return; }
