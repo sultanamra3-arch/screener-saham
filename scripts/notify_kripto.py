@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from notify_telegram import send  # noqa: E402
+from notify_telegram import laporan_aktif, send  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "kripto" / "data"
@@ -126,7 +126,7 @@ def main():
         return
     if "--dry-run" in sys.argv:
         print(msg)
-    else:
+    elif laporan_aktif("lap_kr"):
         send(msg, silent=silent)
 
 
