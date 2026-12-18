@@ -1,0 +1,38 @@
+name: Detak update harga kripto
+
+# GitHub membuang sebagian besar jadwal cron (update tiap 30 menit nyatanya jalan 1-7 kali sehari).
+# Detak ini cukup terpicu sekali: job tetap hidup ~5 jam 45 menit dan memicu "Update data kripto" di setiap slot
+# lewat workflow_dispatch (tidak dibuang GitHub), memakai gerbang yang sama (lihat scripts/detak.py).
+# Beberapa jadwal di bawah adalah cadangan: yang datang saat detak masih jalan menunggu di grup
+# concurrency lalu melanjutkan begitu detak sebelumnya selesai; yang tidak punya slot lagi langsung berhenti.
+on:
+  schedule:
+    - cron: "53 */2 * * *"  # tiap 2 jam; satu detak hidup ~5 jam 45 menit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: detak-kripto
+  cancel-in-progress: false
+
+jobs:
+  detak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pasang paket gerbang
+        run: pip install -q requests
+
+      - name: Detak (tiap jam)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/detak.py kripto

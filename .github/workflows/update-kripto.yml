@@ -2,8 +2,11 @@ name: Update data kripto
 
 on:
   schedule:
-    # Tiap jam, menit 23 (jam 00.23 UTC = 07.23 WIB: pertama setelah candle harian ditutup -> ringkasan pagi).
-    - cron: "23 * * * *"
+    # Update tiap jam (menit 23; 00.23 UTC = 07.23 WIB: pertama setelah candle harian ditutup -> ringkasan pagi)
+    # dipicu oleh "Detak update harga kripto" (detak-kripto.yml) lewat workflow_dispatch, karena GitHub membuang
+    # sebagian besar jadwal cron tiap jam. Cron di bawah hanya cadangan bila detak mati; dilewati bila data
+    # kripto baru diperbarui < 40 menit lalu.
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,19 +33,28 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Lewati bila data baru saja diperbarui (jadwal cadangan)
+        if: github.event_name == 'schedule'
+        run: |
+          python -c "import json,datetime as d;a=json.load(open('kripto/data/stocks.json')).get('updatedAt');m=(d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(a)).total_seconds()/60 if a else 999;print('SKIP='+('1' if m<40 else '0'))" | tee -a "$GITHUB_ENV"
+
       - name: Pasang paket
+        if: env.SKIP != '1'
         run: pip install -r requirements.txt
 
       - name: Ambil harga dan hitung metode kripto
+        if: env.SKIP != '1'
         run: python scripts/fetch_kripto.py
 
       - name: Pesan Telegram
+        if: env.SKIP != '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/notify_kripto.py || echo "Pesan Telegram gagal (data tetap disimpan)"
 
       - name: Hitung daftar Waktunya pas (kripto/data/pas.json)
+        if: env.SKIP != '1'
         continue-on-error: true
         run: |
           if python scripts/pas_json.py --need kripto/index.html; then
@@ -51,7 +63,7 @@ jobs:
           fi
 
       - name: Kirim salinan ke chartflow.my.id/app/kripto (bila FTP sudah diatur)
-        if: env.FTP_SERVER != ''
+        if: env.SKIP != '1' && env.FTP_SERVER != ''
         run: |
           python scripts/build_chartflow_app.py kripto out_app
           sudo apt-get install -y -qq lftp > /dev/null
@@ -61,7 +73,7 @@ jobs:
           rm -rf out_app out_app_pub
 
       - name: Cek alarm harga & indikator kripto pengguna ChartFlow (dipasang lewat bot Telegram)
-        if: env.FTP_SERVER != ''
+        if: env.SKIP != '1' && env.FTP_SERVER != ''
         continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -72,7 +84,7 @@ jobs:
           echo "$r"; echo "- Alarm kripto: $r" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Kabari pengguna soal yang baru masuk Waktunya pas
-        if: env.FTP_SERVER != ''
+        if: env.SKIP != '1' && env.FTP_SERVER != ''
         continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -83,6 +95,7 @@ jobs:
           echo "$r"; echo "- Waktunya pas: $r" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Simpan ke repository
+        if: env.SKIP != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

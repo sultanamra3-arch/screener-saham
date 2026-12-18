@@ -24,11 +24,11 @@ def main():
         return "1"
     if not (9 * 60 + 45 <= hm <= 16 * 60 + 20):
         return "1"
-    # Ada dua pemicu per jam sebagai cadangan: lewati bila update terakhir masih baru.
+    # Lewati bila update terakhir masih baru (detak tiap 30 menit; 20 menit memberi ruang untuk run yang telat).
     try:
         cur = json.loads((Path(__file__).resolve().parent.parent / "data" / "stocks.json").read_text())
         at = (cur.get("intraday") or {}).get("at")
-        if at and datetime.now(timezone.utc) - datetime.fromisoformat(at) < timedelta(minutes=25):
+        if at and datetime.now(timezone.utc) - datetime.fromisoformat(at) < timedelta(minutes=20):
             return "1"
     except Exception:
         pass
