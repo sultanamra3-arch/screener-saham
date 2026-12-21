@@ -2577,7 +2577,7 @@ window.addEventListener("online",()=>autoCheck(true));
       const r=regime(), b=breadth(), mk=DATA.market||{};
       let s=`${IDX} sedang <b>${r.k}</b>.${b!=null?` Sekitar <b>${Math.round(b)}%</b> ${UNIT} ada di atas rata-rata 200 harinya.`:""}`;
       if(mk.text) s+=`<br><span class="note">${esc(mk.text)}</span>`;
-      if(r.k==="tertekan") s+=`<br>Aturan ChartFlow: saat pasar tertekan, metode trader cepat (CAN SLIM, Momentum, Swing) tidak dipakai di ${T("Saran","Keterangan")} dan Area beli. Kondisi dianggap membaik bila separuh ${UNIT} kembali di atas rata-rata 200 hari.`;
+      if(r.k==="tertekan") s+=`<br>Aturan ChartFlow: saat pasar tertekan, metode trader cepat (CAN SLIM, Momentum, Swing) tidak dipakai di ${T("Saran","Keterangan")} dan Area beli. Kondisi dianggap membaik bila ${regUp(r,UNIT,"kembali di atas rata-rata 200 hari")}.`;
       else if(r.k==="naik") s+=`<br>Aturan ChartFlow: semua metode yang lolos uji dipakai seperti biasa.`;
       return s; }
     if(k==="top"){
@@ -2697,7 +2697,7 @@ window.addEventListener("online",()=>autoCheck(true));
     const L=[], d=DATA||{}; L.push(`Pasar: ${MK==="id"?"BEI":MK==="us"?"Amerika":"kripto"}. Data diperbarui ${d.updatedAt?new Date(d.updatedAt).toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}):"-"} WIB; harga penutupan ${d.priceDate||"-"}.`);
     if(CR){ const Lm=typeof lamp==="function"?lamp():{}; L.push(`Lampu BTC: ${Lm.g50?"hijau (BTC di atas rata-rata 50 hari)":"merah (BTC di bawah rata-rata 50 hari)"}. Aturan: sinyal beli baru hanya dinilai saat lampu hijau.`); }
     else { const r=regime(), b=breadth(); L.push(`Kondisi ${IDX}: ${r.k}. ${b!=null?Math.round(b)+"% "+UNIT+" di atas rata-rata 200 hari. ":""}${(d.market||{}).text||""}`);
-      if(r.k==="tertekan") L.push("Aturan ChartFlow saat pasar tertekan: CAN SLIM, Momentum, Swing tidak dipakai di Saran dan Area beli; rencana Area beli ditunda sampai separuh saham kembali di atas rata-rata 200 hari."); }
+      if(r.k==="tertekan") L.push(`Aturan ChartFlow saat pasar tertekan: CAN SLIM, Momentum, Swing tidak dipakai di Saran dan Area beli; rencana Area beli ditunda sampai ${regUp(r,"saham","kembali di atas rata-rata 200 hari")}.`); }
     if(typeof M!=="undefined") L.push("\nMETODE:"+M.map(m=>`\n${m.name}${m.title?" ("+m.title+")":""}: ${m.desc||""}${m.entry?" Syarat beli: "+m.entry.join(" "):""}${m.exit?" Syarat jual: "+m.exit.join(" "):""}`).join(""));
     const LTm=typeof LT!=="undefined"&&LT;
     if(LTm&&LTm.methods) L.push("\nUJI MUNDUR "+(typeof ltYrs==="function"?ltYrs():"")+" (rata-rata hasil per transaksi setelah biaya):"+Object.entries(LTm.methods).map(([m,v])=>` ${(typeof MID!=="undefined"&&MID[m]?MID[m].name:m)} ${nf(v.avg,2)}%, untung ${nf(v.win,0)}% transaksi, ${v.yp}/${v.y} tahun untung;`).join(""));
