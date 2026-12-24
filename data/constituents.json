@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-23T22:45:28+00:00",
+ "updatedAt": "2026-12-24T22:44:25+00:00",
  "stocks": [
   {
    "ticker": "A",
@@ -14,8 +14,7 @@
    "company": "Apple Inc.",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -31,8 +30,7 @@
    "company": "Airbnb",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -64,8 +62,7 @@
    "company": "Adobe Inc.",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -73,8 +70,7 @@
    "company": "Analog Devices",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -90,8 +86,7 @@
    "company": "Automatic Data Processing",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -99,8 +94,7 @@
    "company": "Autodesk",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -114,15 +108,6 @@
   {
    "ticker": "AEP",
    "company": "American Electric Power",
-   "sector": "Utilities",
-   "idx": [
-    "SP500",
-    "NDX"
-   ]
-  },
-  {
-   "ticker": "AES",
-   "company": "AES Corporation",
    "sector": "Utilities",
    "idx": [
     "SP500"
@@ -169,14 +154,6 @@
    ]
   },
   {
-   "ticker": "ALAB",
-   "company": "Astera Labs, Inc. Common Stock",
-   "sector": "",
-   "idx": [
-    "NDX"
-   ]
-  },
-  {
    "ticker": "ALB",
    "company": "Albemarle Corporation",
    "sector": "Materials",
@@ -209,20 +186,11 @@
    ]
   },
   {
-   "ticker": "ALNY",
-   "company": "Alnylam Pharmaceuticals, Inc. Common Stock",
-   "sector": "",
-   "idx": [
-    "NDX"
-   ]
-  },
-  {
    "ticker": "AMAT",
    "company": "Applied Materials",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -238,8 +206,7 @@
    "company": "Advanced Micro Devices",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -255,8 +222,7 @@
    "company": "Amgen",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -280,8 +246,7 @@
    "company": "Amazon",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -345,8 +310,7 @@
    "company": "AppLovin",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -358,35 +322,11 @@
    ]
   },
   {
-   "ticker": "ARE",
-   "company": "Alexandria Real Estate Equities",
-   "sector": "Real Estate",
-   "idx": [
-    "SP500"
-   ]
-  },
-  {
    "ticker": "ARES",
    "company": "Ares Management",
    "sector": "Financials",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "ARM",
-   "company": "Arm Holdings plc American Depositary Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
-   ]
-  },
-  {
-   "ticker": "ASML",
-   "company": "ASML Holding N.V. New York Registry Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -402,8 +342,7 @@
    "company": "Broadcom",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -427,8 +366,7 @@
    "company": "Axon Enterprise",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -540,8 +478,7 @@
    "company": "Booking Holdings",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -549,8 +486,7 @@
    "company": "Baker Hughes",
    "sector": "Energy",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -690,14 +626,6 @@
    ]
   },
   {
-   "ticker": "CCEP",
-   "company": "Coca-Cola Europacific Partners plc Ordinary Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
-   ]
-  },
-  {
    "ticker": "CCI",
    "company": "Crown Castle",
    "sector": "Real Estate",
@@ -718,8 +646,7 @@
    "company": "Cadence Design Systems",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -735,8 +662,7 @@
    "company": "Constellation Energy",
    "sector": "Utilities",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -824,8 +750,7 @@
    "company": "Comcast",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -929,8 +854,7 @@
    "company": "Costco",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -946,8 +870,7 @@
    "company": "Copart",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -987,16 +910,7 @@
    "company": "CrowdStrike",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
-   ]
-  },
-  {
-   "ticker": "CRWV",
-   "company": "CoreWeave, Inc. Class A Common Stock",
-   "sector": "",
-   "idx": [
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1004,8 +918,7 @@
    "company": "Cisco",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1021,8 +934,7 @@
    "company": "CSX Corporation",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1030,8 +942,7 @@
    "company": "Cintas",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1087,8 +998,7 @@
    "company": "DoorDash",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1104,8 +1014,7 @@
    "company": "Datadog",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1265,8 +1174,7 @@
    "company": "Dexcom",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1442,8 +1350,7 @@
    "company": "Exelon",
    "sector": "Utilities",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1491,8 +1398,7 @@
    "company": "Diamondback Energy",
    "sector": "Energy",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1500,8 +1406,7 @@
    "company": "Fastenal",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1542,14 +1447,6 @@
    "sector": "Utilities",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "FER",
-   "company": "Ferrovial N.V. Ordinary Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -1653,8 +1550,7 @@
    "company": "Fortinet",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1694,8 +1590,7 @@
    "company": "GE HealthCare",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1719,8 +1614,7 @@
    "company": "Gilead Sciences",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1768,8 +1662,7 @@
    "company": "Alphabet Inc. (Class C)",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1777,8 +1670,7 @@
    "company": "Alphabet Inc. (Class A)",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1890,8 +1782,7 @@
    "company": "Honeywell Technologies",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -1899,8 +1790,7 @@
    "company": "Honeywell Aerospace",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2012,8 +1902,7 @@
    "company": "Idexx Laboratories",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2053,8 +1942,7 @@
    "company": "Intel",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2062,8 +1950,7 @@
    "company": "Intuit",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2111,8 +1998,7 @@
    "company": "Intuitive Surgical",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2200,8 +2086,7 @@
    "company": "Keurig Dr Pepper",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2249,8 +2134,7 @@
    "company": "KLA Corporation",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2338,8 +2222,7 @@
    "company": "Linde plc",
    "sector": "Materials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2347,8 +2230,7 @@
    "company": "Lumentum",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2363,6 +2245,14 @@
    "ticker": "LMT",
    "company": "Lockheed Martin",
    "sector": "Industrials",
+   "idx": [
+    "SP500"
+   ]
+  },
+  {
+   "ticker": "LNG",
+   "company": "Cheniere Energy",
+   "sector": "Energy",
    "idx": [
     "SP500"
    ]
@@ -2388,8 +2278,7 @@
    "company": "Lam Research",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2453,8 +2342,7 @@
    "company": "Marriott International",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2478,8 +2366,7 @@
    "company": "Microchip Technology",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2503,8 +2390,7 @@
    "company": "Mondelez International",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2513,14 +2399,6 @@
    "sector": "Health Care",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "MELI",
-   "company": "MercadoLibre, Inc. Common Stock",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -2536,8 +2414,7 @@
    "company": "Meta Platforms",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2577,22 +2454,13 @@
    "company": "Monster Beverage",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
    "ticker": "MO",
    "company": "Altria",
    "sector": "Consumer Staples",
-   "idx": [
-    "SP500"
-   ]
-  },
-  {
-   "ticker": "MOS",
-   "company": "Mosaic Company (The)",
-   "sector": "Materials",
    "idx": [
     "SP500"
    ]
@@ -2610,8 +2478,7 @@
    "company": "Monolithic Power Systems",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2627,8 +2494,7 @@
    "company": "Moderna",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2644,8 +2510,7 @@
    "company": "Marvell Technology",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2669,8 +2534,7 @@
    "company": "Microsoft",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2679,14 +2543,6 @@
    "sector": "Information Technology",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "MSTR",
-   "company": "Strategy Inc Common Stock Class A",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -2710,16 +2566,7 @@
    "company": "Micron Technology",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
-   ]
-  },
-  {
-   "ticker": "NBIS",
-   "company": "Nebius Group N.V. Class A Ordinary Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2767,8 +2614,7 @@
    "company": "Netflix",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2848,8 +2694,7 @@
    "company": "Nvidia",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2881,8 +2726,7 @@
    "company": "NXP Semiconductors",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2898,8 +2742,7 @@
    "company": "Old Dominion",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2947,8 +2790,7 @@
    "company": "O'Reilly Automotive",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2980,8 +2822,7 @@
    "company": "Palo Alto Networks",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2989,8 +2830,7 @@
    "company": "Paychex",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -2998,8 +2838,7 @@
    "company": "Paccar",
    "sector": "Industrials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3008,14 +2847,6 @@
    "sector": "Utilities",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "PDD",
-   "company": "PDD Holdings Inc. American Depositary Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -3031,8 +2862,7 @@
    "company": "PepsiCo",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3104,8 +2934,7 @@
    "company": "Palantir Technologies",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3209,8 +3038,7 @@
    "company": "PayPal",
    "sector": "Financials",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3226,8 +3054,7 @@
    "company": "Qualcomm",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3259,8 +3086,7 @@
    "company": "Regeneron Pharmaceuticals",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3280,11 +3106,11 @@
    ]
   },
   {
-   "ticker": "RKLB",
-   "company": "Rocket Lab Corporation Common Stock",
-   "sector": "",
+   "ticker": "RKT",
+   "company": "Rocket Companies",
+   "sector": "Financials",
    "idx": [
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3298,6 +3124,14 @@
   {
    "ticker": "RMD",
    "company": "ResMed",
+   "sector": "Health Care",
+   "idx": [
+    "SP500"
+   ]
+  },
+  {
+   "ticker": "ROIV",
+   "company": "Roivant Sciences",
    "sector": "Health Care",
    "idx": [
     "SP500"
@@ -3324,8 +3158,7 @@
    "company": "Roper Technologies",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3333,8 +3166,7 @@
    "company": "Ross Stores",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3374,8 +3206,7 @@
    "company": "Starbucks",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3384,14 +3215,6 @@
    "sector": "Financials",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "SHOP",
-   "company": "Shopify Inc. Class A Subordinate Voting Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -3435,6 +3258,14 @@
    ]
   },
   {
+   "ticker": "SN",
+   "company": "SharkNinja",
+   "sector": "Consumer Discretionary",
+   "idx": [
+    "SP500"
+   ]
+  },
+  {
    "ticker": "SNA",
    "company": "Snap-on",
    "sector": "Industrials",
@@ -3447,8 +3278,7 @@
    "company": "Sandisk",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3456,8 +3286,7 @@
    "company": "Synopsys",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3474,14 +3303,6 @@
    "sector": "Health Care",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "SPCX",
-   "company": "Space Exploration Technologies Corp. Class A Common Stock",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -3537,8 +3358,7 @@
    "company": "Seagate Technology",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3622,14 +3442,6 @@
    ]
   },
   {
-   "ticker": "TECH",
-   "company": "Bio-Techne",
-   "sector": "Health Care",
-   "idx": [
-    "SP500"
-   ]
-  },
-  {
    "ticker": "TEL",
    "company": "TE Connectivity",
    "sector": "Information Technology",
@@ -3642,8 +3454,7 @@
    "company": "Teradyne",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3691,8 +3502,7 @@
    "company": "T-Mobile US",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3717,14 +3527,6 @@
    "sector": "Energy",
    "idx": [
     "SP500"
-   ]
-  },
-  {
-   "ticker": "TRI",
-   "company": "Thomson Reuters Corporation Common Shares",
-   "sector": "",
-   "idx": [
-    "NDX"
    ]
   },
   {
@@ -3764,8 +3566,7 @@
    "company": "Tesla, Inc.",
    "sector": "Consumer Discretionary",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3789,8 +3590,7 @@
    "company": "Take-Two Interactive",
    "sector": "Communication Services",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3806,8 +3606,7 @@
    "company": "Texas Instruments",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -3991,8 +3790,7 @@
    "company": "Vertex Pharmaceuticals",
    "sector": "Health Care",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -4056,8 +3854,7 @@
    "company": "Workday, Inc.",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -4065,8 +3862,7 @@
    "company": "Western Digital",
    "sector": "Information Technology",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -4114,8 +3910,7 @@
    "company": "Walmart",
    "sector": "Consumer Staples",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -4171,8 +3966,7 @@
    "company": "Xcel Energy",
    "sector": "Utilities",
    "idx": [
-    "SP500",
-    "NDX"
+    "SP500"
    ]
   },
   {
@@ -4232,5 +4026,5 @@
    ]
   }
  ],
- "hasNdx": true
+ "hasNdx": false
 }
