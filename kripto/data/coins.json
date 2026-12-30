@@ -1,524 +1,524 @@
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "coins": [
 {
 "t": "BTC",
 "name": "Bitcoin",
 "rank": 1,
-"mcap": 984383708195,
-"cgp": 48915,
+"mcap": 967144248481,
+"cgp": 48067,
 "cat": "Layer 1"
 },
 {
 "t": "ETH",
 "name": "Ethereum",
 "rank": 2,
-"mcap": 192214399690,
-"cgp": 1571.1,
+"mcap": 188262178517,
+"cgp": 1539.05,
 "cat": "Layer 1"
 },
 {
 "t": "BNB",
 "name": "BNB",
 "rank": 5,
-"mcap": 60683171370,
-"cgp": 461.44,
+"mcap": 60078676126,
+"cgp": 456.88,
 "cat": "Exchange"
 },
 {
 "t": "XRP",
 "name": "XRP",
 "rank": 6,
-"mcap": 49070208882,
-"cgp": 0.76977,
+"mcap": 47798003058,
+"cgp": 0.749909,
 "cat": "Pembayaran"
 },
 {
 "t": "SOL",
 "name": "Solana",
 "rank": 7,
-"mcap": 35702421681,
-"cgp": 59.83,
+"mcap": 35447511896,
+"cgp": 59.4,
 "cat": "Layer 1"
 },
 {
 "t": "TRX",
 "name": "TRON",
 "rank": 9,
-"mcap": 27028841732,
-"cgp": 0.284188,
+"mcap": 27129736728,
+"cgp": 0.285209,
 "cat": "Layer 1"
 },
 {
 "t": "HYPE",
 "name": "Hyperliquid",
 "rank": 10,
-"mcap": 16182512585,
-"cgp": 68.88,
+"mcap": 15229687633,
+"cgp": 64.83,
 "cat": "Layer 1"
 },
 {
 "t": "LEO",
 "name": "LEO Token",
 "rank": 12,
-"mcap": 8268794819,
-"cgp": 8.99,
+"mcap": 8258134233,
+"cgp": 8.98,
 "cat": "Exchange"
 },
 {
 "t": "DOGE",
 "name": "Dogecoin",
-"rank": 14,
-"mcap": 7436988187,
-"cgp": 0.04730771,
+"rank": 15,
+"mcap": 7278336395,
+"cgp": 0.04630202,
 "cat": "Meme"
 },
 {
 "t": "LINK",
 "name": "Chainlink",
 "rank": 17,
-"mcap": 5853954601,
-"cgp": 7.52,
+"mcap": 5762523181,
+"cgp": 7.41,
 "cat": "Infrastruktur"
 },
 {
 "t": "ADA",
 "name": "Cardano",
 "rank": 19,
-"mcap": 4626249195,
-"cgp": 0.122968,
+"mcap": 4625045384,
+"cgp": 0.122977,
 "cat": "Layer 1"
 },
 {
 "t": "XLM",
 "name": "Stellar",
 "rank": 21,
-"mcap": 3968811342,
-"cgp": 0.110927,
+"mcap": 3951326809,
+"cgp": 0.110441,
 "cat": "Layer 1"
 },
 {
 "t": "BCH",
 "name": "Bitcoin Cash",
-"rank": 22,
-"mcap": 3688904971,
-"cgp": 183.19,
+"rank": 23,
+"mcap": 3609397650,
+"cgp": 179.23,
 "cat": "Layer 1"
 },
 {
 "t": "LTC",
 "name": "Litecoin",
 "rank": 25,
-"mcap": 3084666137,
-"cgp": 39.56,
+"mcap": 3075698888,
+"cgp": 39.45,
 "cat": "Layer 1"
 },
 {
 "t": "NEAR",
 "name": "NEAR Protocol",
-"rank": 27,
-"mcap": 2887063563,
-"cgp": 2.19,
+"rank": 26,
+"mcap": 3060455586,
+"cgp": 2.33,
 "cat": "Layer 1"
 },
 {
 "t": "UNI",
 "name": "Uniswap",
 "rank": 28,
-"mcap": 2777172154,
-"cgp": 4.59,
+"mcap": 2745678041,
+"cgp": 4.54,
 "cat": "DeFi"
 },
 {
 "t": "AVAX",
 "name": "Avalanche",
 "rank": 32,
-"mcap": 2506354223,
-"cgp": 5.61,
+"mcap": 2457005830,
+"cgp": 5.49,
 "cat": "Layer 1"
 },
 {
 "t": "SUI",
 "name": "Sui",
-"rank": 36,
-"mcap": 2298513632,
-"cgp": 0.552575,
+"rank": 35,
+"mcap": 2287641481,
+"cgp": 0.550001,
 "cat": "Layer 1"
 },
 {
 "t": "HBAR",
 "name": "Hedera",
-"rank": 39,
-"mcap": 2007501838,
-"cgp": 0.04526677,
+"rank": 38,
+"mcap": 1998096659,
+"cgp": 0.04505978,
 "cat": "Layer 1"
-},
-{
-"t": "VVV",
-"name": "Venice Token",
-"rank": 42,
-"mcap": 1830530981,
-"cgp": 36.7,
-"cat": "Lainnya"
 },
 {
 "t": "OKB",
 "name": "OKB",
-"rank": 43,
-"mcap": 1817143302,
-"cgp": 86.53,
+"rank": 41,
+"mcap": 1819731480,
+"cgp": 86.62,
 "cat": "Exchange"
 },
 {
 "t": "SHIB",
 "name": "Shiba Inu",
-"rank": 44,
-"mcap": 1805523692,
+"rank": 42,
+"mcap": 1803715333,
 "cgp": 3.06e-06,
 "cat": "Meme"
+},
+{
+"t": "VVV",
+"name": "Venice Token",
+"rank": 43,
+"mcap": 1785776598,
+"cgp": 35.83,
+"cat": "Lainnya"
+},
+{
+"t": "CRO",
+"name": "Cronos",
+"rank": 44,
+"mcap": 1669961581,
+"cgp": 0.03139981,
+"cat": "Exchange"
 },
 {
 "t": "QNT",
 "name": "Quant",
 "rank": 45,
-"mcap": 1720306198,
-"cgp": 118.18,
+"mcap": 1651482649,
+"cgp": 113.5,
 "cat": "Infrastruktur"
-},
-{
-"t": "CRO",
-"name": "Cronos",
-"rank": 46,
-"mcap": 1680089435,
-"cgp": 0.03158974,
-"cat": "Exchange"
 },
 {
 "t": "ENA",
 "name": "Ethena",
 "rank": 47,
-"mcap": 1674973111,
-"cgp": 0.123216,
+"mcap": 1596235300,
+"cgp": 0.117403,
 "cat": "DeFi"
 },
 {
 "t": "PEPE",
 "name": "Pepe",
-"rank": 49,
-"mcap": 1570518966,
-"cgp": 3.73e-06,
+"rank": 48,
+"mcap": 1593263497,
+"cgp": 3.79e-06,
 "cat": "Meme"
 },
 {
 "t": "AAVE",
 "name": "Aave",
-"rank": 53,
-"mcap": 1487056028,
-"cgp": 96.27,
+"rank": 52,
+"mcap": 1404423967,
+"cgp": 90.91,
 "cat": "DeFi"
 },
 {
 "t": "PIEVERSE",
 "name": "Pieverse",
-"rank": 56,
-"mcap": 1279776639,
-"cgp": 4.63,
+"rank": 53,
+"mcap": 1336765612,
+"cgp": 4.82,
 "cat": "Lainnya"
+},
+{
+"t": "JST",
+"name": "JUST",
+"rank": 57,
+"mcap": 1209795552,
+"cgp": 0.181355,
+"cat": "DeFi"
 },
 {
 "t": "PUMP",
 "name": "Pump.fun",
 "rank": 58,
-"mcap": 1200044436,
-"cgp": 0.00345909,
+"mcap": 1184213196,
+"cgp": 0.00341302,
 "cat": "Meme"
-},
-{
-"t": "JST",
-"name": "JUST",
-"rank": 60,
-"mcap": 1139313000,
-"cgp": 0.170785,
-"cat": "DeFi"
 },
 {
 "t": "MORPHO",
 "name": "Morpho",
 "rank": 61,
-"mcap": 1083350874,
-"cgp": 1.52,
-"cat": "DeFi"
-},
-{
-"t": "SKY",
-"name": "Sky",
-"rank": 63,
-"mcap": 1027402578,
-"cgp": 0.04449111,
-"cat": "DeFi"
-},
-{
-"t": "ASTER",
-"name": "Aster",
-"rank": 64,
-"mcap": 989830999,
-"cgp": 0.39121,
+"mcap": 1041291433,
+"cgp": 1.47,
 "cat": "DeFi"
 },
 {
 "t": "ALGO",
 "name": "Algorand",
-"rank": 65,
-"mcap": 969723874,
-"cgp": 0.106701,
+"rank": 62,
+"mcap": 1031187814,
+"cgp": 0.113403,
 "cat": "Layer 1"
+},
+{
+"t": "ASTER",
+"name": "Aster",
+"rank": 63,
+"mcap": 987897598,
+"cgp": 0.390446,
+"cat": "DeFi"
+},
+{
+"t": "SKY",
+"name": "Sky",
+"rank": 64,
+"mcap": 981686915,
+"cgp": 0.04250179,
+"cat": "DeFi"
 },
 {
 "t": "WLD",
 "name": "Worldcoin",
-"rank": 66,
-"mcap": 947285209,
-"cgp": 0.245338,
+"rank": 65,
+"mcap": 929171855,
+"cgp": 0.240678,
 "cat": "AI"
 },
 {
 "t": "DOT",
 "name": "Polkadot",
-"rank": 67,
-"mcap": 888742131,
-"cgp": 0.517047,
+"rank": 66,
+"mcap": 892856952,
+"cgp": 0.519395,
 "cat": "Layer 1"
 },
 {
 "t": "BGB",
 "name": "Bitget Token",
-"rank": 68,
-"mcap": 848278253,
-"cgp": 1.21,
+"rank": 67,
+"mcap": 836917299,
+"cgp": 1.2,
 "cat": "Exchange"
 },
 {
 "t": "ICP",
 "name": "Internet Computer",
-"rank": 69,
-"mcap": 782522567,
-"cgp": 1.4,
+"rank": 68,
+"mcap": 794368983,
+"cgp": 1.42,
 "cat": "Layer 1"
 },
 {
 "t": "ETC",
 "name": "Ethereum Classic",
-"rank": 71,
-"mcap": 750565782,
-"cgp": 4.71,
+"rank": 70,
+"mcap": 741098867,
+"cgp": 4.65,
 "cat": "Layer 1"
 },
 {
 "t": "ONDO",
 "name": "Ondo",
-"rank": 74,
-"mcap": 723504182,
-"cgp": 0.148584,
+"rank": 73,
+"mcap": 714727537,
+"cgp": 0.14692,
 "cat": "Aset dunia nyata"
 },
 {
 "t": "ARB",
 "name": "Arbitrum",
 "rank": 77,
-"mcap": 707004601,
-"cgp": 0.098125,
+"mcap": 682730151,
+"cgp": 0.094816,
 "cat": "Layer 2"
 },
 {
 "t": "NIGHT",
 "name": "Midnight",
 "rank": 78,
-"mcap": 669004037,
-"cgp": 0.04028349,
+"mcap": 677917504,
+"cgp": 0.04084081,
 "cat": "Layer 1"
 },
 {
 "t": "JUP",
 "name": "Jupiter",
 "rank": 80,
-"mcap": 647269567,
-"cgp": 0.190272,
+"mcap": 646096411,
+"cgp": 0.189891,
 "cat": "DeFi"
 },
 {
 "t": "MNT",
 "name": "Mantle",
-"rank": 84,
-"mcap": 612241630,
-"cgp": 0.184855,
+"rank": 82,
+"mcap": 609560352,
+"cgp": 0.184044,
 "cat": "Layer 2"
 },
 {
 "t": "POL",
 "name": "POL (ex-MATIC)",
-"rank": 85,
-"mcap": 587632519,
-"cgp": 0.05549,
+"rank": 86,
+"mcap": 574215693,
+"cgp": 0.05423,
 "cat": "Layer 2"
 },
 {
 "t": "RENDER",
 "name": "Render",
-"rank": 87,
-"mcap": 549650637,
-"cgp": 0.987963,
+"rank": 88,
+"mcap": 546839664,
+"cgp": 0.982945,
 "cat": "AI"
 },
 {
 "t": "XDC",
 "name": "XDC Network",
-"rank": 88,
-"mcap": 533585363,
-"cgp": 0.0236412,
+"rank": 90,
+"mcap": 529671268,
+"cgp": 0.02346832,
 "cat": "Layer 1"
 },
 {
 "t": "NEXO",
 "name": "NEXO",
 "rank": 93,
-"mcap": 508847906,
-"cgp": 0.508848,
+"mcap": 504998977,
+"cgp": 0.504972,
 "cat": "Exchange"
-},
-{
-"t": "INJ",
-"name": "Injective",
-"rank": 94,
-"mcap": 495727879,
-"cgp": 4.96,
-"cat": "Layer 1"
 },
 {
 "t": "ATOM",
 "name": "Cosmos Hub",
-"rank": 95,
-"mcap": 494672710,
-"cgp": 0.900214,
+"rank": 94,
+"mcap": 498012188,
+"cgp": 0.906071,
 "cat": "Layer 1"
+},
+{
+"t": "INJ",
+"name": "Injective",
+"rank": 95,
+"mcap": 494908368,
+"cgp": 4.95,
+"cat": "Layer 1"
+},
+{
+"t": "STRK",
+"name": "Starknet",
+"rank": 97,
+"mcap": 478169034,
+"cgp": 0.059315,
+"cat": "Layer 2"
 },
 {
 "t": "CAKE",
 "name": "PancakeSwap",
 "rank": 98,
-"mcap": 471681303,
-"cgp": 1.49,
+"mcap": 467177515,
+"cgp": 1.48,
 "cat": "DeFi"
-},
-{
-"t": "STRK",
-"name": "Starknet",
-"rank": 99,
-"mcap": 440981998,
-"cgp": 0.054606,
-"cat": "Layer 2"
-},
-{
-"t": "ZRO",
-"name": "LayerZero",
-"rank": 105,
-"mcap": 366110726,
-"cgp": 0.558593,
-"cat": "Layer 2"
 },
 {
 "t": "FIL",
 "name": "Filecoin",
-"rank": 106,
-"mcap": 363255592,
-"cgp": 0.420776,
+"rank": 103,
+"mcap": 372735073,
+"cgp": 0.432063,
 "cat": "Infrastruktur"
 },
 {
 "t": "VET",
 "name": "VeChain",
-"rank": 108,
-"mcap": 349391339,
-"cgp": 0.0040634,
+"rank": 105,
+"mcap": 351005358,
+"cgp": 0.00408068,
 "cat": "Layer 1"
 },
 {
 "t": "RAY",
 "name": "Raydium",
-"rank": 109,
-"mcap": 347657344,
-"cgp": 1.29,
+"rank": 106,
+"mcap": 339684199,
+"cgp": 1.26,
 "cat": "DeFi"
+},
+{
+"t": "ZRO",
+"name": "LayerZero",
+"rank": 107,
+"mcap": 338762693,
+"cgp": 0.516881,
+"cat": "Layer 2"
 },
 {
 "t": "FLR",
 "name": "Flare",
-"rank": 110,
-"mcap": 341243181,
-"cgp": 0.00386811,
+"rank": 109,
+"mcap": 328820041,
+"cgp": 0.00372704,
 "cat": "Layer 1"
 },
 {
 "t": "ETHFI",
 "name": "Ether.fi",
-"rank": 111,
-"mcap": 333076262,
-"cgp": 0.333565,
+"rank": 112,
+"mcap": 317721105,
+"cgp": 0.318293,
 "cat": "DeFi"
 },
 {
 "t": "AERO",
 "name": "Aero",
 "rank": 115,
-"mcap": 309701250,
-"cgp": 0.389146,
+"mcap": 304203573,
+"cgp": 0.381901,
 "cat": "DeFi"
 },
 {
 "t": "PYTH",
 "name": "Pyth Network",
 "rank": 118,
-"mcap": 294363089,
-"cgp": 0.03737964,
+"mcap": 293526344,
+"cgp": 0.0372724,
 "cat": "Infrastruktur"
 },
 {
 "t": "TRUMP",
 "name": "Official Trump",
-"rank": 120,
-"mcap": 283532219,
-"cgp": 0.769297,
+"rank": 122,
+"mcap": 280531804,
+"cgp": 0.761575,
 "cat": "Meme"
 },
 {
 "t": "BSV",
 "name": "Bitcoin SV",
-"rank": 122,
-"mcap": 277645634,
-"cgp": 13.79,
+"rank": 123,
+"mcap": 279692146,
+"cgp": 13.9,
 "cat": "Layer 1"
 },
 {
 "t": "SUN",
 "name": "Sun Token",
 "rank": 128,
-"mcap": 250660094,
-"cgp": 0.01304506,
+"mcap": 251306225,
+"cgp": 0.01307801,
 "cat": "DeFi"
 },
 {
-"t": "SPX",
-"name": "SPX6900",
-"rank": 129,
-"mcap": 249312474,
-"cgp": 0.267794,
+"t": "GRASS",
+"name": "Grass",
+"rank": 130,
+"mcap": 250245898,
+"cgp": 0.335567,
 "cat": "Lainnya"
 },
 {
 "t": "MON",
 "name": "Monad",
-"rank": 130,
-"mcap": 248176150,
-"cgp": 0.00916691,
+"rank": 131,
+"mcap": 246850337,
+"cgp": 0.00911404,
 "cat": "Layer 1"
 }
 ]
