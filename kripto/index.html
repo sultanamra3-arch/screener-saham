@@ -978,7 +978,7 @@ const lamp = () => (DATA&&DATA.lamp)||{};
 function uv(o,mid){
   const st=mget(o,mid), lv=st.lv||{};
   const r=Object.assign({},st,{raw:st.s,fresh:st.s==="buy",own:!!owned(o.ticker),why:"",sim:""});
-  if((st.s==="hold"||st.s==="buy")&&st.b&&st.bp!=null) r.sim=`Simulasi metode: masuk ${tgl(st.b)} di ${usd(st.bp)}${st.ret!=null?` (${pct(st.ret)})`:""}. Bukan pembelian Anda.`;
+  if((st.s==="hold"||st.s==="buy")&&st.b&&st.bp!=null) r.sim=`Simulasi metode: masuk ${tgl(st.b,1)} di ${usd(st.bp)}${st.ret!=null?` (${pct(st.ret)})`:""}. Bukan pembelian Anda.`;
   if(r.own){ if(st.s==="buy"||st.s==="hold") r.s="hold"; return r; }
   if(st.s==="na"||st.s==="wait"||st.s==="sell") return r;
   const L=lamp(), above=lv.exit==null||o.price>lv.exit, top=(o.rk90||99)<=8;
@@ -1053,7 +1053,7 @@ function critList(cs){
 }
 function tradeList(h){
   if(!h||!h.length) return "";
-  return `<div class="trades">${h.slice().reverse().map(x=>`<div><span>Masuk ${tgl(x.b)} ${usd(x.bp)} → ${x.s?`jual ${tgl(x.s)} ${usd(x.sp)} <span class="na">(${esc(x.r)})</span>`:"<b>masih dipegang</b>"}</span><span class="num ${x.ret>=0?"ok":"no"}">${pct(x.ret)}</span></div>`).join("")}</div>`;
+  return `<div class="trades">${h.slice().reverse().map(x=>`<div><span>Masuk ${tgl(x.b,1)} ${usd(x.bp)} → ${x.s?`jual ${tgl(x.s,1)} ${usd(x.sp)} <span class="na">(${esc(x.r)})</span>`:"<b>masih dipegang</b>"}</span><span class="num ${x.ret>=0?"ok":"no"}">${pct(x.ret)}</span></div>`).join("")}</div>`;
 }
 function methodCard(o,mid){
   const m=MID[mid], st=uv(o,mid), lv=levels(mid,st);
